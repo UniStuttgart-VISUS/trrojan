@@ -203,13 +203,13 @@ std::uint64_t trrojan::benchmark_base::enter_power_scope(
         }
 
         return retval;
-    } else {
-        log::instance().write_line(log_level::warning, "No power measurement "
-            "enabled. Signalling that we do not need to wait for it.");
-        when_acquired();
-        when_done(false);
     }
 #endif /* defined(TRROJAN_WITH_POWER_OVERWHELMING) */
+
+    log::instance().write_line(log_level::warning, "No power measurement "
+        "enabled. Signalling that we do not need to wait for it.");
+    when_acquired();
+    when_done(false);
 
     return 0;
 }
